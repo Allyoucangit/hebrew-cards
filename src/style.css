@@ -176,3 +176,24 @@ table.forms td .he { font-size: 1.15rem; }
 label.check { display: flex; gap: 8px; align-items: center; margin: 4px 0 8px; }
 .more { display: flex; flex-direction: column; gap: 10px; align-items: stretch; margin: 12px 0; }
 .more p { margin: 0; }
+
+/* ladder dots next to the question */
+.ladder { display: inline-flex; gap: 3px; margin-left: 8px; vertical-align: middle; }
+.ladder i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.ladder i.on { background: var(--accent); }
+/* letter / word tiles */
+.tile-answer { min-height: 56px; border: 2px dashed var(--line); border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-start; margin-bottom: 10px; }
+.tile-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 8px; }
+.tile { min-height: 46px; min-width: 46px; padding: 6px 12px; font-size: 1.35rem; }
+.tile.placed { border-color: var(--accent); }
+.sentence { font-size: 1.5rem; font-family: var(--he-font); margin-bottom: 6px; }
+/* matching */
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match .col { display: flex; flex-direction: column; gap: 8px; }
+.match .tile { width: 100%; font-size: 1.05rem; }
+.match .tile.he { font-size: 1.35rem; }
+.tile.selected { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 2px var(--accent) inset; }
+.tile.right { background: var(--ok-bg); border-color: var(--ok); opacity: 0.6; }
+.tile.wrong { background: var(--bad-bg); border-color: var(--bad); }
+.form h3 { margin-top: 18px; }
+.answer-line { text-align: center; margin: 4px 0 10px; font-size: 1.1rem; }

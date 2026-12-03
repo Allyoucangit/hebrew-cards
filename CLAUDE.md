@@ -18,6 +18,10 @@ Learner: English speaker, learning Hebrew via Duolingo (course "Hebrew from Engl
   Check tools: `scripts/check-pronunciation.mjs` + `scripts/compare-pronunciation.py`. The learner can flag audio in the app (Settings shows the list).
   Wikimedia/Wiktionary refuses requests from cloud sessions (429).
 - Card ids are `${type}:${hebrew}|${kind}`; renaming a Hebrew headword resets its progress.
+- Practice (owner's choice): NO self-rating buttons. Every answer is graded automatically (wrong → Again, slow/slip → Hard, else Good/Easy).
+  Each card has a ladder `level` (store.js). Word card (`|rec`): 0 new (intro + choose meaning) · 1 choose meaning · 2 choose Hebrew · 3 listening · 4 letter tiles · 5 mix (type, dictation, sentence gap, sentence tiles, speaking).
+  Form cards (pl, f1-3, v0-3, q0-9) unlock when the word reaches level 2; ladder 0 choose · 1 tiles · 2 type. Right = level+1, wrong = level−1.
+  Matching round (5 pairs, ungraded) every ~10 answers. Exercise types can be switched off in Settings.
 - Hosting: Netlify (private GitHub repo), config in `netlify.toml`, deploys on push to main.
 - Before pushing: `npm run build` and test at iPhone size with Playwright.
 - Roadmap: past/future tense drills, sync between devices, native-speaker review of audio.

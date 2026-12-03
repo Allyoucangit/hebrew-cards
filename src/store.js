@@ -9,7 +9,10 @@ const scheduler = fsrs(generatorParameters({ enable_fuzz: true, request_retentio
 const DEFAULT_SETTINGS = {
   newPerDay: 30,
   duolingoUnit: 31, // words unlock up to this Duolingo unit
-  answerMode: 'mix', // mix | choice | typing | self
+  exListening: true, // listening exercises
+  exTyping: true, // type with the Hebrew keyboard (otherwise letter tiles)
+  exSentences: true, // example-sentence exercises
+  exMatching: true, // matching rounds
   autoplay: true,
   speechRate: 1,
   speaking: true,
@@ -72,12 +75,21 @@ export function preview(id) {
   };
 }
 
-export function review(id, rating) {
+/** Step on the exercise ladder (0 = brand new). Cards practised before levels existed start at 1. */
+export function getLevel(id) {
+  const c = state.cards[id];
+  if (!c) return 0;
+  return c.level ?? (c.reps > 0 ? 1 : 0);
+}
+
+/** Records an answer: FSRS rating (scheduling) plus the new ladder level. */
+export function review(id, rating, level) {
   const isNew = !state.cards[id];
   const card = getCard(id) || createEmptyCard(new Date());
   const { card: next } = scheduler.next(card, new Date(), rating);
   next.lapsesTotal = (state.cards[id]?.lapsesTotal || 0) + (rating === Rating.Again ? 1 : 0);
   next.firstSeen = state.cards[id]?.firstSeen || today();
+  next.level = level ?? getLevel(id);
   state.cards[id] = next;
   const d = (state.days[today()] ||= { reviews: 0, new: 0, correct: 0 });
   d.reviews++;

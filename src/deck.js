@@ -1,5 +1,5 @@
 // Turns word entries into practice cards and builds the daily queue.
-import { getCard, isStarted, settings, dayStats, today, allCards } from './store.js';
+import { getCard, getLevel, isStarted, settings, dayStats, allCards } from './store.js';
 
 export let units = [];
 export let items = [];
@@ -7,28 +7,31 @@ export const itemById = new Map();
 export let cards = [];
 export const cardById = new Map();
 
-// Card kinds per entry type. Order = the order they are introduced.
-//  rec    Hebrew -> meaning (self-check)
-//  listen audio -> meaning (multiple choice)
-//  prod   meaning -> Hebrew (choice / typing / speaking)
+// Card kinds per entry type.
+//  rec    the word itself; its exercise depends on its ladder level (see practice.js)
 //  pl     singular -> plural (nouns)
 //  f1..f3 adjective agreement with a noun (fem. sg., masc. pl., fem. pl.)
 //  v0..v3 verb present tense forms
 //  q0..q9 preposition + pronoun
+// The id "…|rec" is kept from earlier versions so existing progress carries over.
 function kindsFor(it) {
   switch (it.type) {
     case 'n':
-      return ['rec', 'listen', 'prod', ...(it.pl ? ['pl'] : [])];
+      return ['rec', ...(it.pl ? ['pl'] : [])];
     case 'a':
-      return ['rec', 'listen', 'prod', 'f1', 'f2', 'f3'];
+      return ['rec', 'f1', 'f2', 'f3'];
     case 'v':
-      return ['rec', 'listen', 'prod', 'v0', 'v1', 'v2', 'v3'];
+      return ['rec', 'v0', 'v1', 'v2', 'v3'];
     case 'p':
       return ['rec', ...Array.from({ length: 10 }, (_, i) => `q${i}`)];
     default:
-      return ['rec', 'listen', 'prod'];
+      return ['rec'];
   }
 }
+
+// Highest ladder level per card kind.
+export const MAX_LEVEL = { rec: 5, form: 2 };
+export const maxLevel = (c) => (c.kind === 'rec' ? MAX_LEVEL.rec : MAX_LEVEL.form);
 
 export const CATEGORY = {
   all: { label: 'Everything', match: () => true },
@@ -37,7 +40,6 @@ export const CATEGORY = {
   nounsAdj: { label: 'Nouns & adjectives', match: (c) => c.item.type === 'n' || c.item.type === 'a' },
   agreement: { label: 'Plurals & agreement', match: (c) => c.kind === 'pl' || /^f\d/.test(c.kind) },
   small: { label: 'Small words & phrases', match: (c) => c.item.type === 'x' || c.item.type === 'p' },
-  listening: { label: 'Listening', match: (c) => c.kind === 'listen' },
 };
 
 export async function loadDeck() {
@@ -61,11 +63,10 @@ export async function loadDeck() {
 
 export const cardsOf = (item) => cards.filter((c) => c.item === item);
 
-/** A follow-up card (listen, prod, forms) only starts once the word's main card was seen on an earlier day. */
+/** Form cards (plural, verb forms, …) start once the word itself is recognised (level 2+). */
 function unlocked(c) {
   if (c.kind === 'rec') return true;
-  const rec = allCards()[`${c.item.id}|rec`];
-  return !!rec && rec.firstSeen !== today();
+  return getLevel(`${c.item.id}|rec`) >= 2;
 }
 
 export function dueCards(now = new Date(), filter = CATEGORY.all.match) {

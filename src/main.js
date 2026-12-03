@@ -211,18 +211,17 @@ function settingsView() {
       <label>My Duolingo unit <input type="number" min="1" max="84" id="duolingoUnit" value="${s.duolingoUnit}"></label>
       <p class="muted small">Words unlock up to this unit (Section 1 has units 1–16, so Section 2 Unit 15 = unit 31). Raise it when you move on in Duolingo.</p>
       <label>New cards per day <input type="number" min="0" max="200" id="newPerDay" value="${s.newPerDay}"></label>
-      <p class="muted small">Each word has several cards (meaning, listening, producing it, forms). Because you already know these words from Duolingo, 30–50 a day works well; press “Too easy”/“Easy” for words you know well.</p>
-      <label>Answer style
-        <select id="answerMode">
-          <option value="mix" ${s.answerMode === 'mix' ? 'selected' : ''}>Mix (choice first, typing later)</option>
-          <option value="choice" ${s.answerMode === 'choice' ? 'selected' : ''}>Multiple choice only</option>
-          <option value="typing" ${s.answerMode === 'typing' ? 'selected' : ''}>Typing only</option>
-          <option value="self" ${s.answerMode === 'self' ? 'selected' : ''}>Flip cards (rate yourself)</option>
-        </select>
-      </label>
+      <p class="muted small">New words and new forms per day. You already know many words from Duolingo, so 30–50 works well – known words climb the ladder quickly.</p>
+      <h3>Exercises</h3>
+      <p class="muted small">Each word climbs a ladder: choose the meaning → choose the Hebrew → listen → letter tiles → top level (mix). Right answers move it up, wrong ones one step down.</p>
+      <label class="check"><input type="checkbox" id="exListening" ${s.exListening ? 'checked' : ''}> Listening exercises</label>
+      <label class="check"><input type="checkbox" id="exTyping" ${s.exTyping ? 'checked' : ''}> Typing with the Hebrew keyboard (off = letter tiles instead)</label>
+      <label class="check"><input type="checkbox" id="exSentences" ${s.exSentences ? 'checked' : ''}> Sentence exercises (fill the gap, build the sentence)</label>
+      <label class="check"><input type="checkbox" id="speaking" ${s.speaking ? 'checked' : ''}> Speaking exercises (🎤)${canListen() ? '' : ' – <i>not supported in this browser</i>'}</label>
+      <label class="check"><input type="checkbox" id="exMatching" ${s.exMatching ? 'checked' : ''}> Matching rounds (every ~10 answers)</label>
+      <h3>Audio & display</h3>
       <label class="check"><input type="checkbox" id="autoplay" ${s.autoplay ? 'checked' : ''}> Play audio automatically</label>
       <label class="check"><input type="checkbox" id="showTranslit" ${s.showTranslit ? 'checked' : ''}> Always show pronunciation (transliteration)</label>
-      <label class="check"><input type="checkbox" id="speaking" ${s.speaking ? 'checked' : ''}> Speaking practice (🎤 button)${canListen() ? '' : ' – <i>not supported in this browser</i>'}</label>
       <label>Audio speed <select id="speechRate">
         ${[0.75, 0.9, 1, 1.15].map((r) => `<option value="${r}" ${Number(s.speechRate) === r ? 'selected' : ''}>${r}×</option>`).join('')}
       </select></label>
@@ -242,11 +241,14 @@ function settingsView() {
       <label class="btn">Restore backup<input type="file" id="import" accept=".json,application/json" hidden></label></div>
       <button class="link danger" id="reset">Reset all progress…</button>
     </section>
-    <p class="muted small center">Hebrew Cards v0.4</p>`);
+    <p class="muted small center">Hebrew Cards v0.5</p>`);
   const bind = (id, fn) => (app.querySelector(`#${id}`).onchange = (e) => updateSettings({ [id]: fn(e.target) }));
   bind('duolingoUnit', (el) => Math.max(1, Math.min(84, Number(el.value) || 31)));
   bind('newPerDay', (el) => Math.max(0, Math.min(200, Number(el.value) || 0)));
-  bind('answerMode', (el) => el.value);
+  bind('exListening', (el) => el.checked);
+  bind('exTyping', (el) => el.checked);
+  bind('exSentences', (el) => el.checked);
+  bind('exMatching', (el) => el.checked);
   bind('autoplay', (el) => el.checked);
   bind('showTranslit', (el) => el.checked);
   bind('speaking', (el) => el.checked);
