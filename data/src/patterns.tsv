@@ -1,0 +1,58 @@
+# Verb + connection word (מילת יחס) patterns, for everyday conversation.
+# Format: entry id | pattern | meaning | sentence A with [answer] | English A | wrong options A | sentence B with [answer] | English B | wrong options B
+# [ל] directly before a word = attached prefix (ל־ ב־ מ־). [—] = no connection word. "-" = no sentence B.
+# Sentence A practises the connection word itself; sentence B usually the pronoun form (לו, איתה, אותך …).
+v:לבוא|לבוא ל־ / אל · home = הביתה (no ל־)|to come to (a place, a person)|אני בא [ל]מסיבה בערב.|I'm coming to the party in the evening.|ב,את,על|אתה בא [אליי] מחר?|Are you coming to my place tomorrow?|אותי,איתי,בי
+v:ללכת|ללכת ל־|to go to (a place)|אני הולך [ל]סופרמרקט.|I'm going to the supermarket.|ב,את,על|-|-|-
+v:לנסוע|לנסוע ל־ (to) · ב־ (by)|to travel to · by (bus, train)|אנחנו נוסעים [ל]ירושלים.|We're going to Jerusalem.|ב,את,עם|אני נוסע [ב]אוטובוס.|I'm going by bus.|ל,עם,את
+v:להגיע|להגיע ל־|to arrive at, to get to|אני מגיע [ל]עבודה בשמונה.|I get to work at eight.|ב,את,על|האוטובוס מגיע [אלינו] עוד מעט.|The bus is getting to us soon.|אותנו,איתנו,בנו
+v:להיכנס|להיכנס ל־|to enter, to go into|אני נכנס [ל]חדר.|I'm going into the room.|את,ב,על|-|-|-
+v:לחזור|לחזור מ־ (from) · ל־ (to)|to come back from · to|אני חוזר [מ]העבודה בשש.|I come back from work at six.|ל,את,על|אני חוזר [ל]ישראל בקיץ.|I'm going back to Israel in the summer.|מ,את,ב
+v:לצאת|לצאת מ־ (from) · עם (with)|to go out of · to go out with|אני יוצא [מ]הבית בשבע.|I leave the house at seven.|ל,את,על|הוא יוצא [עם] בחורה נחמדה.|He's going out with a nice girl.|את,ל,ב
+v:לעזור|לעזור ל־ + person (not את!)|to help someone|אני עוזר [ל]אמא במטבח.|I help mom in the kitchen.|את,ב,עם|אני עוזר [לו].|I'm helping him.|אותו,איתו,בו
+v:לחכות|לחכות ל־|to wait for|אני מחכה [ל]אוטובוס.|I'm waiting for the bus.|את,ב,על|אני מחכה [לך] בחוץ.|I'm waiting for you outside.|אותך,איתך,בך
+v:להקשיב|להקשיב ל־|to listen to|אני מקשיב [ל]מורה.|I'm listening to the teacher.|את,ב,על|היא לא מקשיבה [לי].|She isn't listening to me.|אותי,איתי,בי
+v:לדאוג|לדאוג ל־|to worry about · to take care of|אמא דואגת [ל]ילדים.|Mom worries about the children.|את,ב,על|אל תדאג, אני דואג [לה].|Don't worry, I'm taking care of her.|אותה,איתה,בה
+v:לתת|לתת ל־ + person|to give (to) someone|אני נותן [ל]ילד תפוח.|I give the boy an apple.|את,ב,עם|אמא נותנת [לי] עוגה.|Mom gives me cake.|אותי,איתי,בי
+v:לספר|לספר ל־ + person (על = about)|to tell someone|סבא מספר [ל]ילדים סיפור.|Grandpa tells the children a story.|את,ב,עם|אני מספר [לך] סוד.|I'm telling you a secret.|אותך,איתך,ממך
+x:להגיד|להגיד ל־ + person|to say / tell to someone|אני רוצה להגיד [ל]אבא תודה.|I want to say thanks to dad.|את,ב,עם|אני רוצה להגיד [לך] משהו.|I want to tell you something.|אותך,איתך,בך
+v:לשלוח|לשלוח ל־|to send to|אני שולח [ל]אבא הודעה.|I'm sending dad a message.|את,ב,עם|אני שולח [לך] מייל.|I'm sending you an e-mail.|אותך,איתך,בך
+v:להתקשר|להתקשר ל־ / אל|to call (on the phone)|אני מתקשר [ל]רופא.|I'm calling the doctor.|את,ב,עם|אני מתקשר [אליך] מחר.|I'll call you tomorrow.|אותך,איתך,בך
+v:לקנות|לקנות ל־ (for someone)|to buy (for someone)|אני קונה [ל]אמא פרחים.|I'm buying flowers for mom.|את,ב,על|אני קונה [לה] מתנה.|I'm buying her a present.|אותה,איתה,בה
+v:להשתמש|להשתמש ב־ (always!)|to use|אני משתמש [ב]מחשב.|I'm using the computer.|את,ל,עם|אני משתמש [בו] כל יום.|I use it every day.|אותו,לו,איתו
+v:לגעת|לגעת ב־|to touch|הילד נוגע [ב]כלב.|The boy is touching the dog.|את,ל,על|אל תיגע [בי]!|Don't touch me!|אותי,לי,איתי
+v:לבחור|לבחור ב־ · + infinitive|to choose|אני בוחר [ב]חולצה הכחולה.|I'm choosing the blue shirt.|את,ל,על|אני בוחר [ללמוד] עברית.|I choose to study Hebrew.|לומד,למידה,לומדת
+v:לגור|לגור ב־ · ליד (near)|to live in|אני גר [ב]תל אביב.|I live in Tel Aviv.|ל,את,על|אני גר [ליד] הים.|I live near the sea.|בתוך,על,את
+v:לעבוד|לעבוד ב־ (at) · עם (with) · בשביל (for)|to work at · with · for|אני עובד [ב]משרד.|I work in an office.|ל,את,על|אני עובד [איתו].|I work with him.|אותו,לו,בו
+v:להישאר|להישאר ב־ (in) · עם (with)|to stay in · with|אני נשאר [ב]בית היום.|I'm staying home today.|ל,את,על|אני נשאר [איתך].|I'm staying with you.|אותך,לך,בך
+v:להיפגש|להיפגש עם (never את!)|to meet (with) someone|אני נפגש [עם] חבר בבית קפה.|I'm meeting a friend at a café.|את,ל,ב|אני נפגש [איתה] בערב.|I'm meeting her in the evening.|אותה,לה,בה
+v:לדבר|לדבר עם (with) · על (about)|to talk with · about|אני מדבר [עם] אמא שלי.|I'm talking with my mom.|את,ל,ב|אנחנו מדברים [על] העבודה.|We're talking about work.|עם,את,ב
+v:לדבר|לדבר עברית / אנגלית (no connection word)|to speak a language|אני מדבר [—] עברית.|I speak Hebrew.|ב,את,עם|-|-|-
+v:לחשוב|לחשוב על|to think about|אני חושב [על] החופשה.|I'm thinking about the vacation.|את,ל,ב|אני חושב [עלייך].|I'm thinking about you. (to a woman)|אותך,לך,בך
+v:להסתכל|להסתכל על|to look at|אני מסתכל [על] התמונה.|I'm looking at the picture.|את,ל,ב|למה אתה מסתכל [עליי]?|Why are you looking at me?|אותי,לי,בי
+v:לפחד|לפחד מ־|to be afraid of|הילד מפחד [מ]הכלב.|The boy is afraid of the dog.|את,ל,על|החתול מפחד [ממני].|The cat is afraid of me.|אותי,לי,עליי
+v:לבקש|לבקש מ־ (from someone) · to ask FOR something|to ask for, to request|אני מבקש [מ]המלצר מים.|I'm asking the waiter for water.|את,ל,על|אני מבקש [ממך] עזרה.|I'm asking you for help.|אותך,לך,עליך
+v:לשאול|לשאול את + person · על (about) · to ask a QUESTION|to ask (a question)|אני שואל [את] המורה.|I'm asking the teacher.|ל,מ,ב|הוא שואל [על] המחיר.|He's asking about the price.|את,ל,ב
+v:לשלם|לשלם על (for) · ל־ (to someone)|to pay for · to pay someone|אני משלם [על] הקפה.|I'm paying for the coffee.|את,ב,עם|אני משלם [לו] מחר.|I'll pay him tomorrow.|אותו,איתו,בו
+v:להכיר|להכיר את (a person, a place)|to know someone (≠ לדעת)|אני מכיר [את] השכן.|I know the neighbor.|ל,ב,עם|אתה מכיר [אותה]?|Do you know her?|לה,בה,איתה
+v:לדעת|לדעת (a fact) · + infinitive = know how to|to know something (≠ להכיר)|אני יודע [את] התשובה.|I know the answer.|ל,ב,עם|אני יודע [לשחות].|I know how to swim.|שוחה,שחייה,שוחים
+v:להבין|להבין את|to understand|אני מבין [את] השאלה.|I understand the question.|ל,ב,על|סליחה, אני לא מבין [אותך].|Sorry, I don't understand you.|לך,בך,איתך
+v:לעזוב|לעזוב את|to leave (a place, a person)|אני עוזב [את] העבודה בחמש.|I leave work at five.|מ,ל,ב|היא עוזבת [אותו].|She's leaving him.|לו,בו,ממנו
+v:לפתוח|לפתוח את (a definite thing)|to open|אני פותח [את] הדלת.|I'm opening the door.|ל,ב,על|-|-|-
+v:לשכוח|לשכוח את|to forget|אני תמיד שוכח [את] המפתח.|I always forget the key.|ל,ב,על|אל תשכח [אותי]!|Don't forget me!|לי,בי,ממני
+v:לאהוב|לאהוב את · + infinitive|to love, to like|אני אוהב [את] ישראל.|I love Israel.|ל,ב,עם|אני אוהב [לבשל].|I love to cook.|מבשל,בישול,מבשלת
+v:לראות|לראות את|to see|אני רואה [את] הים.|I see the sea.|ל,ב,על|אני רואה [אותם].|I see them.|להם,בהם,איתם
+v:לשמוע|לשמוע את|to hear|אתה שומע [את] המוזיקה?|Do you hear the music?|ל,ב,על|אני לא שומע [אותך].|I can't hear you.|לך,בך,איתך
+v:לחפש|לחפש את|to look for|אני מחפש [את] המפתח.|I'm looking for the key.|ל,ב,על|אני מחפש [אותו].|I'm looking for it.|לו,בו,עליו
+v:להזמין|להזמין את … ל־|to invite someone to · to order|אני מזמין [אותך] לארוחת ערב.|I'm inviting you to dinner.|לך,בך,איתך|אני מזמין [את] החברים למסיבה.|I'm inviting the friends to the party.|ל,ב,עם
+v:להסכים|להסכים עם|to agree with|אני מסכים [עם] אבא.|I agree with dad.|את,ל,ב|אני מסכים [איתך].|I agree with you.|אותך,לך,בך
+v:להתחתן|להתחתן עם|to marry someone|היא מתחתנת [עם] הבחור.|She's marrying the guy.|את,ל,ב|הוא מתחתן [איתה] בקיץ.|He's marrying her in the summer.|אותה,לה,בה
+v:להתנצל|להתנצל על|to apologize for|אני מתנצל [על] האיחור.|I apologize for being late.|את,ל,ב|-|-|-
+v:להחליט|להחליט על · + infinitive|to decide on · to decide to|אנחנו מחליטים [על] המסעדה.|We're deciding on the restaurant.|את,ל,ב|אני מחליט [ללמוד] עברית.|I'm deciding to study Hebrew.|לומד,למידה,לומדת
+v:להתחיל|להתחיל ל־ + infinitive · ב־ (at a time)|to start (doing) · to start at|אני מתחיל [ל]עבוד בשמונה.|I start working at eight.|ב,את,על|השיעור מתחיל [ב]שמונה.|The lesson starts at eight.|ל,את,על
+v:לנסות|לנסות + infinitive|to try to|אני מנסה [לדבר] עברית.|I'm trying to speak Hebrew.|מדבר,דיבור,מדברת|-|-|-
+v:להמשיך|להמשיך + infinitive|to keep (doing), to continue|אני ממשיך [ללמוד] כל יום.|I keep studying every day.|לומד,למידה,לומדת|-|-|-
+v:לרצות|רוצה + infinitive|to want to|אני רוצה [לישון].|I want to sleep.|ישן,ישנה,שינה|מה אתה רוצה [לעשות] היום?|What do you want to do today?|עושה,עושים,עושות
+a:יכול|יכול + infinitive|can (do)|אני יכול [לעזור].|I can help.|עוזר,עזרה,עוזרים|את יכולה [לבוא] מחר?|Can you come tomorrow? (to a woman)|באה,בא,באים
+a:צריך|צריך + infinitive · + noun|have to · need|אני צריך [ללכת].|I have to go.|הולך,הליכה,הולכים|אני צריך [עזרה].|I need help.|עוזר,עוזרת,עוזרים
+a:כועס|כועס על|angry at|אמא כועסת [על] הילד.|Mom is angry at the boy.|את,ל,ב|למה אתה כועס [עליי]?|Why are you angry at me?|אותי,לי,בי

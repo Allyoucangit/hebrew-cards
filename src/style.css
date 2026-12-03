@@ -197,3 +197,13 @@ label.check { display: flex; gap: 8px; align-items: center; margin: 4px 0 8px; }
 .tile.wrong { background: var(--bad-bg); border-color: var(--bad); }
 .form h3 { margin-top: 18px; }
 .answer-line { text-align: center; margin: 4px 0 10px; font-size: 1.1rem; }
+
+/* verb + connection word patterns */
+.pattern { background: var(--bg); border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; text-align: left; }
+.pattern-head { font-size: 1.3rem; font-weight: 600; }
+.pattern .he { font-size: 1.15rem; }
+.patterns { margin: 10px 0; }
+.pattern-mini { padding: 6px 0; border-top: 1px solid var(--line); }
+.pattern-mini > .he:first-child { font-weight: 600; }
+.pattern-head, .pattern-label { font-family: var(--he-font); text-align: right; unicode-bidi: plaintext; }
+.pattern-label { font-weight: 600; font-size: 1.1rem; }

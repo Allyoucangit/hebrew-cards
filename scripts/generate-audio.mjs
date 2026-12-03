@@ -35,6 +35,10 @@ const texts = new Set();
 for (const it of items) {
   texts.add(it.heV || it.he);
   texts.add(it.ex);
+  for (const pat of it.patterns || []) {
+    texts.add(pat.a.full);
+    if (pat.b) texts.add(pat.b.full);
+  }
   if (it.pl) texts.add(it.plV || it.pl);
   (it.formsV || it.forms || []).forEach((f) => texts.add(f));
   (it.presentV || it.present || []).forEach((f, i) => {

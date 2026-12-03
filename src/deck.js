@@ -14,7 +14,12 @@ export const cardById = new Map();
 //  v0..v3 verb present tense forms
 //  q0..q9 preposition + pronoun
 // The id "…|rec" is kept from earlier versions so existing progress carries over.
+//  pat0…  verb + connection word pattern (data/src/patterns.tsv)
 function kindsFor(it) {
+  return [...baseKinds(it), ...(it.patterns || []).map((_, i) => `pat${i}`)];
+}
+
+function baseKinds(it) {
   switch (it.type) {
     case 'n':
       return ['rec', ...(it.pl ? ['pl'] : [])];
@@ -31,13 +36,19 @@ function kindsFor(it) {
 
 // Highest ladder level per card kind.
 export const MAX_LEVEL = { rec: 5, form: 2 };
-export const maxLevel = (c) => (c.kind === 'rec' ? MAX_LEVEL.rec : MAX_LEVEL.form);
+export const maxLevel = (c) => (c.kind === 'rec' ? MAX_LEVEL.rec : c.kind.startsWith('pat') ? patternSteps(patternOf(c)).length - 1 : MAX_LEVEL.form);
+
+/** The pattern behind a "patN" card. */
+export const patternOf = (c) => c.item.patterns[Number(c.kind.slice(3))];
+/** Ladder of a pattern card: choose the connection word → complete sentence B → build sentence A → type B's missing word. */
+export const patternSteps = (pat) => ['chooseA', ...(pat.b ? ['chooseB'] : []), 'buildA', ...(pat.b ? ['typeB'] : [])];
 
 export const CATEGORY = {
   all: { label: 'Everything', match: () => true },
   verbs: { label: 'Verbs', match: (c) => c.item.type === 'v' },
   forms: { label: 'Verb forms only', match: (c) => /^v\d/.test(c.kind) },
   nounsAdj: { label: 'Nouns & adjectives', match: (c) => c.item.type === 'n' || c.item.type === 'a' },
+  patterns: { label: 'Verbs + connection words', match: (c) => c.kind.startsWith('pat') },
   agreement: { label: 'Plurals & agreement', match: (c) => c.kind === 'pl' || /^f\d/.test(c.kind) },
   small: { label: 'Small words & phrases', match: (c) => c.item.type === 'x' || c.item.type === 'p' },
 };

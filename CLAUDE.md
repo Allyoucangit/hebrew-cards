@@ -22,6 +22,9 @@ Learner: English speaker, learning Hebrew via Duolingo (course "Hebrew from Engl
   Each card has a ladder `level` (store.js). Word card (`|rec`): 0 new (intro + choose meaning) · 1 choose meaning · 2 choose Hebrew · 3 listening · 4 letter tiles · 5 mix (type, dictation, sentence gap, sentence tiles, speaking).
   Form cards (pl, f1-3, v0-3, q0-9) unlock when the word reaches level 2; ladder 0 choose · 1 tiles · 2 type. Right = level+1, wrong = level−1.
   Matching round (5 pairs, ungraded) every ~10 answers. Exercise types can be switched off in Settings.
+- Verb + connection word patterns (owner's teacher: "learn the verb WITH its preposition"): `data/src/patterns.tsv`, ~54 everyday verbs.
+  Card kinds `pat0…` on the verb entry; ladder: choose connection word (sentence A) → complete sentence B (usually pronoun form) → build sentence A → type B's word.
+  Wrong options are hand-picked typical mistakes (את vs עם, אותך vs לך). Owner's goal: basic real-life conversation. Use neutral names (no people from the owner's life).
 - Hosting: Netlify (private GitHub repo), config in `netlify.toml`, deploys on push to main.
 - Before pushing: `npm run build` and test at iPhone size with Playwright.
 - Roadmap: past/future tense drills, sync between devices, native-speaker review of audio.

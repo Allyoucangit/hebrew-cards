@@ -162,6 +162,46 @@ if (errors.length) {
   process.exit(1);
 }
 if (missing.length) console.warn(`No vowel marks yet for ${missing.length} entries (audio will guess), e.g. ${missing.slice(0, 5).join(', ')}`);
+// ---- Verb + connection word patterns: data/src/patterns.tsv
+{
+  const byIdP = new Map(items.map((it) => [it.id, it]));
+  const sentence = (raw, en, wrong, where) => {
+    const m = raw.match(/\[([^\]]*)\]/g);
+    if (!m || m.length !== 1) throw new Error(`${where}: sentence needs exactly one [answer]: ${raw}`);
+    const answer = m[0].slice(1, -1);
+    const options = wrong.split(',').map((x) => x.trim()).filter(Boolean);
+    if (options.length < 2) throw new Error(`${where}: needs at least 2 wrong options`);
+    if (options.includes(answer)) throw new Error(`${where}: answer "${answer}" is also a wrong option`);
+    // full sentence as spoken/shown after answering: "[ל]אוטובוס" -> "לאוטובוס", "[—] " -> ""
+    const full = raw.replace(/\[—\]\s*/, '').replace(/\[([^\]]*)\]/, '$1').replace(/\s+/g, ' ').trim();
+    return { text: raw, en, answer, wrong: options, full };
+  };
+  readFileSync(join(srcDir, 'patterns.tsv'), 'utf8')
+    .split('\n')
+    .forEach((raw, i) => {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) return;
+      const where = `patterns.tsv:${i + 1}`;
+      const f = line.split('|').map((x) => x.trim());
+      if (f.length !== 9) return errors.push(`${where}: expected 9 fields, got ${f.length}`);
+      const [id, label, meaning, aText, aEn, aWrong, bText, bEn, bWrong] = f;
+      const it = byIdP.get(id);
+      if (!it) return errors.push(`${where}: unknown entry ${id}`);
+      try {
+        const pat = { label, meaning, a: sentence(aText, aEn, aWrong, where), b: bText === '-' ? null : sentence(bText, bEn, bWrong, where) };
+        if (pat.b?.answer === '—') throw new Error(`${where}: sentence B cannot have [—] (it is typed)`);
+        (it.patterns ||= []).push(pat);
+      } catch (e) {
+        errors.push(e.message);
+      }
+    });
+  if (errors.length) {
+    console.error(errors.join('\n'));
+    process.exit(1);
+  }
+  console.log(`Patterns: ${items.reduce((n, it) => n + (it.patterns?.length || 0), 0)} verb + connection word patterns.`);
+}
+
 // Keep units and entries in course order (file names would put extras.txt first).
 units.sort((a, b) => a.unit - b.unit);
 items.sort((a, b) => a.unit - b.unit);

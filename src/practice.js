@@ -1,5 +1,5 @@
 // Practice session: picks cards, chooses the exercise from the card's ladder level, grades answers automatically.
-import { items, itemById, dueCards, newCardsAvailable, newLeftToday, CATEGORY, isAvailable, aheadCards, maxLevel } from './deck.js';
+import { items, itemById, dueCards, newCardsAvailable, newLeftToday, CATEGORY, isAvailable, aheadCards, maxLevel, patternOf, patternSteps } from './deck.js';
 import { getLevel, isStarted, review, settings, Rating, audioFlags, toggleAudioFlag, addExtraNew } from './store.js';
 import { check, alternatives, PERSONS, PRESENT_PRONOUNS, FORM_LABELS } from './hebrew.js';
 import { speak, stop } from './audio.js';
@@ -80,6 +80,7 @@ export function infoBlock(it) {
       <div class="info-head">${he(it.he, 'big')} <button class="say" data-say="${esc(V.he(it))}" aria-label="Play">🔊</button></div>
       <div>${tr(it.tr)} · <b>${esc(it.en)}</b>${TYPE_LABEL[it.type] ? ` <span class="tag">${TYPE_LABEL[it.type]}</span>` : ''}</div>
       ${extra}
+      ${it.patterns ? `<div class="patterns"><div class="muted small">Connection words</div>${it.patterns.map((pt) => `<div class="pattern-mini"><div class="pattern-label" dir="rtl" lang="he">${esc(pt.label)}</div><div class="muted small">${esc(pt.meaning)}</div><div>${he(pt.a.full)} <button class="say mini" data-say="${esc(pt.a.full)}" aria-label="Play">🔊</button></div></div>`).join('')}</div>` : ''}
       <div class="example">
         <div>${he(it.ex)} <button class="say mini" data-say="${esc(it.ex)}" aria-label="Play">🔊</button></div>
         <div class="muted">${esc(it.exEn)}</div>
@@ -229,10 +230,58 @@ function makeTiles(answer, decoyWords = []) {
   return { tiles: shuffle([...letters, ...decoys]), joiner: '', target };
 }
 
+// ---------------------------------------------------------------- verb + connection word patterns
+
+const PREFIXES = new Set(['ל', 'ב', 'מ', 'כ']);
+/** Option label: attached prefixes get a maqaf (ל־), "—" means "no connection word". */
+const patternLabel = (o) => (o === '—' ? '(no word)' : PREFIXES.has(o) ? `${o}־` : o);
+/** Sentence with the [answer] replaced by a gap. */
+function patternGap(s) {
+  return esc(s.text).replace(/\[([^\]]*)\]/, (_, a) => (PREFIXES.has(a) ? '<span class="blank">___</span>' : ' <span class="blank">___</span> ')).replace(/\s+/g, ' ');
+}
+
+function patternBlock(pat) {
+  const line = (s) => `<div>${he(s.full)} <button class="say mini" data-say="${esc(s.full)}" aria-label="Play">🔊</button></div><div class="muted small">${esc(s.en)}</div>`;
+  return `<div class="pattern"><div class="pattern-head" dir="rtl" lang="he">${esc(pat.label)}</div><div class="muted">${esc(pat.meaning)}</div>${line(pat.a)}${pat.b ? line(pat.b) : ''}</div>`;
+}
+
+function patternQuestion(card, level) {
+  const pat = patternOf(card);
+  const step = patternSteps(pat)[Math.min(level, patternSteps(pat).length - 1)];
+  const s = step.endsWith('A') ? pat.a : pat.b;
+  const verb = card.item.he;
+  const q = {
+    card,
+    reveal: patternBlock(pat) + infoBlock(card.item),
+    sayAfter: s.full,
+    answer: s.answer,
+    prompt: `<div class="sentence he" dir="rtl">${patternGap(s)}</div><div class="muted">${esc(s.en)}</div><div class="muted small">${he(verb)} – ${esc(firstMeaning(card.item.en))}</div>`,
+  };
+  if (step === 'chooseA' || step === 'chooseB') {
+    return Object.assign(q, {
+      mode: 'choice',
+      question: step === 'chooseA' ? 'Which connection word?' : 'Complete the sentence',
+      options: shuffle([s.answer, ...s.wrong]).slice(0, 4),
+      optionLabel: patternLabel,
+    });
+  }
+  if (step === 'buildA') {
+    const tokens = s.full.replace(/[.,!?"]/g, '').split(' ').filter(Boolean);
+    return Object.assign(q, {
+      mode: 'tiles', question: 'Build the sentence', answer: tokens.join(' '),
+      prompt: `<div class="prompt-en">${esc(s.en)}</div><div class="muted small">${he(pat.label)}</div>`,
+      tiles: shuffle(tokens), joiner: ' ', target: tokens.join(' '),
+    });
+  }
+  // typeB: type the missing word
+  return Object.assign(q, settings().exTyping ? { mode: 'type', question: 'Type the missing word' } : { mode: 'tiles', question: 'Build the missing word', ...makeTiles(s.answer) });
+}
+
 function buildQuestion(card, level, isNew) {
   const it = card.item;
   const q = { card, reveal: infoBlock(it), sayAfter: V.he(it) };
 
+  if (card.kind.startsWith('pat')) return patternQuestion(card, level);
   if (card.kind !== 'rec') {
     const t = formTask(card);
     Object.assign(q, t, { mode: formExercise(level) });
@@ -540,7 +589,7 @@ export function startSession(root, { category = 'all', mode = 'normal', onExit, 
 
       feedback.innerHTML = ok
         ? `<div class="ok">✓ ${slip ? 'Almost' : 'Correct'}${note ? ` <span class="small">${note}</span>` : ''}</div>`
-        : `<div class="bad">✗ Not quite – the answer is:</div><div class="answer-line" ${isHe(q.answer) ? 'dir="rtl"' : ''}>${isHe(q.answer) ? he(alternatives(q.answer)[0], 'big') : `<b>${esc(q.answer)}</b>`}</div>`;
+        : `<div class="bad">✗ Not quite – the answer is:</div><div class="answer-line" ${isHe(q.answer) ? 'dir="rtl"' : ''}>${q.optionLabel ? he(q.optionLabel(q.answer), 'big') : isHe(q.answer) ? he(alternatives(q.answer)[0], 'big') : `<b>${esc(q.answer)}</b>`}</div>`;
       reveal.innerHTML = (q.extraReveal || '') + q.reveal;
       reveal.hidden = false;
       area.querySelectorAll('button').forEach((b) => (b.disabled = true));
@@ -555,7 +604,7 @@ export function startSession(root, { category = 'all', mode = 'normal', onExit, 
     if (q.mode === 'choice') {
       const hebrewOpts = q.optionsHebrew !== false;
       area.innerHTML = `<div class="options">${q.options
-        .map((o) => `<button class="btn option ${hebrewOpts ? 'he' : ''}" ${hebrewOpts ? 'dir="rtl"' : ''} data-o="${esc(o)}">${esc(o)}</button>`)
+        .map((o) => `<button class="btn option ${hebrewOpts ? 'he' : ''}" ${hebrewOpts ? 'dir="rtl"' : ''} data-o="${esc(o)}">${esc(q.optionLabel ? q.optionLabel(o) : o)}</button>`)
         .join('')}</div>`;
       area.querySelectorAll('[data-o]').forEach(
         (b) =>
