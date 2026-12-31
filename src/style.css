@@ -146,6 +146,12 @@ table.forms { width: 100%; border-collapse: collapse; margin-top: 6px; font-size
 table.forms td { padding: 4px; border-top: 1px solid var(--line); }
 table.forms td .he { font-size: 1.15rem; }
 .actions { display: flex; gap: 10px; margin-top: 14px; }
+/* keep Continue on screen even when the explanation below is long */
+.actions:not(:empty) {
+  position: sticky; bottom: 0; z-index: 3;
+  margin: 14px -16px -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius);
+}
 .actions .btn { flex: 1; }
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
 .grade { flex-direction: column; padding: 8px 4px; font-size: 0.9rem; gap: 0; }
@@ -160,7 +166,7 @@ table.forms td .he { font-size: 1.15rem; }
 @keyframes blink { 50% { opacity: 0; } }
 .kb { user-select: none; -webkit-user-select: none; }
 .kb.disabled { opacity: 0.4; pointer-events: none; }
-.kb-row { display: flex; justify-content: center; gap: 4px; margin: 4px 0; direction: rtl; }
+.kb-row { display: flex; justify-content: center; gap: 4px; margin: 4px 0; direction: ltr; }
 .key { flex: 1; max-width: 46px; min-height: 46px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 0; touch-action: manipulation; }
 .key:active { background: var(--line); }
 .key.wide { max-width: 56px; }

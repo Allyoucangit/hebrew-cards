@@ -412,6 +412,7 @@ export function startSession(root, { category = 'all', mode = 'normal', onExit, 
 
   const next = () => {
     stop();
+    window.scrollTo(0, 0);
     if (settings().exMatching && sinceMatch >= 10 && matchingRound()) return;
     const card = queue.shift();
     if (!card) return finish();
@@ -549,6 +550,7 @@ export function startSession(root, { category = 'all', mode = 'normal', onExit, 
   }
 
   function renderQuestion(card, q, level, max) {
+    window.scrollTo(0, 0);
     const dots = Array.from({ length: max + 1 }, (_, i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('');
     root.innerHTML = `${topBar()}
       <section class="card exercise">

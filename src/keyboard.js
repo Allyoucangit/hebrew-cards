@@ -1,4 +1,5 @@
-// On-screen Hebrew keyboard (standard Israeli layout), so the phone keyboard never needs switching.
+// On-screen Hebrew keyboard in the iPhone's Hebrew layout (rows left to right, ⌫ at the end of the top row),
+// so the phone keyboard never needs switching.
 const ROWS = [
   ['ק', 'ר', 'א', 'ט', 'ו', 'ן', 'ם', 'פ'],
   ['ש', 'ד', 'ג', 'כ', 'ע', 'י', 'ח', 'ל', 'ך', 'ף'],
@@ -14,11 +15,15 @@ export function hebrewInput(host, { onEnter, placeholder = 'הקלד כאן' } =
   host.innerHTML = `
     <div class="answer-field he" dir="rtl" aria-live="polite"><span class="val"></span><span class="caret"></span><span class="ph">${placeholder}</span></div>
     <div class="kb" dir="ltr">
-      ${ROWS.map((r) => `<div class="kb-row">${r.map((k) => `<button type="button" class="key he" data-k="${k}">${k}</button>`).join('')}</div>`).join('')}
+      ${ROWS.map(
+        (r, i) =>
+          `<div class="kb-row">${r.map((k) => `<button type="button" class="key he" data-k="${k}">${k}</button>`).join('')}${
+            i === 0 ? '<button type="button" class="key wide" data-act="back" aria-label="Delete">⌫</button>' : ''
+          }</div>`,
+      ).join('')}
       <div class="kb-row">
         <button type="button" class="key wide" data-k="'">׳</button>
         <button type="button" class="key space" data-k=" ">space</button>
-        <button type="button" class="key wide" data-act="back" aria-label="Delete">⌫</button>
         <button type="button" class="key enter" data-act="enter">Check</button>
       </div>
     </div>`;
