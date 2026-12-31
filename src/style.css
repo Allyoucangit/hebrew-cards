@@ -166,12 +166,17 @@ table.forms td .he { font-size: 1.15rem; }
 @keyframes blink { 50% { opacity: 0; } }
 .kb { user-select: none; -webkit-user-select: none; }
 .kb.disabled { opacity: 0.4; pointer-events: none; }
-.kb-row { display: flex; justify-content: center; gap: 4px; margin: 4px 0; direction: ltr; }
-.key { flex: 1; max-width: 46px; min-height: 46px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 0; touch-action: manipulation; }
+.kb-row { display: flex; justify-content: center; gap: 4px; margin: 5px 0; direction: ltr; }
+/* letter rows share one grid of 20 half-key columns, so keys line up like on the iPhone */
+.kb-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 5px; }
+.kb-grid .key { grid-column: span 2; }
+.kb-grid .key.back { grid-column: span 4; font-size: 1.2rem; }
+.kb-grid.row3 .key:first-child { grid-column: 2 / span 2; }
+.key { flex: 1; min-width: 0; min-height: 46px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; padding: 0; touch-action: manipulation; }
 .key:active { background: var(--line); }
-.key.wide { max-width: 56px; }
-.key.space { max-width: none; flex: 3; font-size: 0.85rem; }
-.key.enter { max-width: none; flex: 2; background: var(--accent); color: var(--accent-ink); font-size: 0.95rem; font-weight: 600; }
+.key.wide { flex: 1; }
+.key.space { flex: 4; font-size: 0.85rem; }
+.key.enter { flex: 2; background: var(--accent); color: var(--accent-ink); font-size: 0.95rem; font-weight: 600; }
 
 .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
 .sheet { background: var(--surface); width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; border-radius: 18px 18px 0 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }

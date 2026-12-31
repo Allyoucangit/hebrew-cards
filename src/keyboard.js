@@ -1,4 +1,5 @@
-// On-screen Hebrew keyboard in the iPhone's Hebrew layout (rows left to right, ⌫ at the end of the top row),
+// On-screen Hebrew keyboard laid out like the iPhone's Hebrew keyboard: every letter in the same spot,
+// ⌫ in the top right corner, bottom letter row indented by half a key.
 // so the phone keyboard never needs switching.
 const ROWS = [
   ['ק', 'ר', 'א', 'ט', 'ו', 'ן', 'ם', 'פ'],
@@ -17,11 +18,11 @@ export function hebrewInput(host, { onEnter, placeholder = 'הקלד כאן' } =
     <div class="kb" dir="ltr">
       ${ROWS.map(
         (r, i) =>
-          `<div class="kb-row">${r.map((k) => `<button type="button" class="key he" data-k="${k}">${k}</button>`).join('')}${
-            i === 0 ? '<button type="button" class="key wide" data-act="back" aria-label="Delete">⌫</button>' : ''
+          `<div class="kb-row kb-grid row${i + 1}">${r.map((k) => `<button type="button" class="key he" data-k="${k}">${k}</button>`).join('')}${
+            i === 0 ? '<button type="button" class="key back" data-act="back" aria-label="Delete">⌫</button>' : ''
           }</div>`,
       ).join('')}
-      <div class="kb-row">
+      <div class="kb-row kb-bottom">
         <button type="button" class="key wide" data-k="'">׳</button>
         <button type="button" class="key space" data-k=" ">space</button>
         <button type="button" class="key enter" data-act="enter">Check</button>
